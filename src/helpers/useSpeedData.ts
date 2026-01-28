@@ -26,6 +26,8 @@ export function useSpeedData(): SpeedData[] | null {
           if (
             !isNaN(perf) &&
             !isNaN(error) &&
+            perf >= 0 &&
+            error >= 0 &&
             name &&
             perfStr &&
             errorStr
@@ -34,10 +36,8 @@ export function useSpeedData(): SpeedData[] | null {
           }
         });
 
-        // Sort by perf descending and take top 6
-        const sorted = parsedData
-          .sort((a, b) => b.perf - a.perf)
-          .slice(0, 6);
+        // Sort by perf descending
+        const sorted = parsedData.sort((a, b) => b.perf - a.perf);
 
         setData(sorted);
       } catch (error) {
